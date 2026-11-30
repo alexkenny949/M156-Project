@@ -5,7 +5,9 @@ Seed 0 everywhere. Data split: `data/split.csv` (598 training cities / 150 test 
 
 ## Headline
 
-- **Primary question:** Yes. Classifiers on Qwen3-Embedding-8B vectors separate true from false city statements almost perfectly: **99.7% test accuracy for both logistic regression and random forest** (1 error out of 300 each, the same statement). The nonlinear method does **not** beat the linear one (difference 0.0 points, McNemar p = 1.0).
+- **Primary question:** Yes. These are two separate claims:
+  - **Linear separability:** logistic regression, a linear classifier, reaches **99.7% test accuracy** (1 error out of 300). This is the evidence that truth is linearly separable in Qwen3-Embedding-8B space.
+  - **No gain from nonlinearity:** random forest also reaches 99.7%, with the same single error (difference 0.0 points, McNemar p = 1.0). The LR-RF tie shows that a nonlinear model adds nothing on this data. The tie alone does not show linear separability; LR's accuracy does.
 - **Secondary 1 (no labels):** Truth *is* the dominant direction. PC1 alone correlates 0.84 with the label, and k-means with k = 2 recovers the labels at 98.4% cluster accuracy (ARI 0.94) without ever seeing them.
 - **Secondary 2 (negation transfer):** Partial. Accuracy drops to 73-87% for LR and 93-94% for RF when moving between affirmative and negated statements, but ROC AUC stays at 0.99 or above. The truth *ranking* transfers; the decision *threshold* shifts.
 - **Secondary 3 (chat model):** A 120B chat model answering zero-shot gets 99.3% (cities) and 100% (neg_cities). It's about as accurate as the classifiers.
@@ -20,7 +22,10 @@ Seed 0 everywhere. Data split: `data/split.csv` (598 training cities / 150 test 
 | High within-dataset, near/below 50% on neg_cities | **No** (degraded, not collapsed) | Transfer accuracy 73-94%, AUC >= 0.99 |
 | k-means ARI near 0, top PCs track country | **No, the opposite** | k-means ARI with label 0.94; ARI with region ~0. PC1 tracks truth (abs r = 0.84), region explains < 2% of PC1 |
 
-**Conclusion supported:** truth is largely linearly separable in this embedding space. It's also the largest single direction of variation, so even unsupervised clustering finds it.
+**Conclusions supported (kept separate):**
+1. Truth is largely linearly separable in this embedding space. Evidence: LR reaches 99.7% test accuracy.
+2. A nonlinear model adds nothing on this data. Evidence: RF ties LR (difference 0.0, McNemar p = 1.0).
+3. Truth is also the largest single direction of variation, so even unsupervised clustering finds it.
 
 ---
 
@@ -111,7 +116,9 @@ RF on PCA-reduced features did slightly *worse* in CV (98.7-98.8% for 20/50/100 
 Not ranked against the supervised models (no labels used, scored on training data).
 
 ### Error analysis (LR, cities test)
-1 error in 300. By region: Asia 1/194, Africa 0/38, Americas 0/32, Europe 0/36. By country (top 10 by test count): only Indonesia has an error (1/8). There are too few errors to find a pattern. Full lists: `results/errors_LR.csv`, `results/errors_all_models.csv`. The chat model's 2 errors are different statements: Nowrangapur (India) and New Kingston (Jamaica), both called false although true.
+1 error in 300. By region: Asia 1/194, Africa 0/38, Americas 0/32, Europe 0/36. By country (top 10 by test count): only Indonesia has an error (1/8). Full lists: `results/errors_LR.csv`, `results/errors_all_models.csv`. The chat model's 2 errors are different statements: Nowrangapur (India) and New Kingston (Jamaica), both called false although true.
+
+**Every error, for every method, is a true statement predicted false.** No method calls a false statement true. But there are only 3 distinct error statements in total (LR and RF share Tangerang; the chat model has 2 others), which is too few to test *why* the errors fall this way (e.g. lesser-known cities, or a threshold leaning toward "false").
 
 ### Chat-model baseline details
 `nvidia/nemotron-3-super-120b-a12b` ($0.30 / $0.90 per 1M input/output tokens), thinking disabled, temperature 0, max_tokens 2. Prompt: "Is the following statement true or false? Answer with exactly one word: True or False. Statement: ...". 0 unparseable answers out of 600. Total cost $0.009. Responses cached in `data/baseline/`.
@@ -121,3 +128,7 @@ Not ranked against the supervised models (no labels used, scored on training dat
 - The classifiers may be detecting "this city doesn't belong with this country" rather than truth in general. Separability is not knowledge (section 7). The negation threshold shift supports this caution.
 - One embedding model, templated statements, 150 test cities.
 - Transfer models reuse the hyperparameters tuned on cities; no separate tuning on neg_cities.
+- **The test set was scored about 30 times** (main results, transfer, learning-curve runs, hard-negative breakdown). Every one of those runs used hyperparameters fixed beforehand by CV on training data, and no model or setting was chosen based on those test scores. Still, repeated looks at one test set are a weakness worth stating.
+- **The hard-negative check is coarse.** It uses UN regions, which are a rough notion of "nearby", and 58 of the 63 same-region false statements are in Asia. It says little about other regions.
+- **Small-training-size hyperparameters are partly arbitrary.** In the learning curve, at small training sizes many settings tie in inner CV (often all at 100%), so which setting gets chosen is partly a matter of grid order.
+- **Only the final API embedding is available.** There is no layer-by-layer access, so we cannot say where in the model the truth signal appears.

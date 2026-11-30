@@ -136,11 +136,14 @@ The two rows above were added after the main results were known. They are follow
 ## 7. Limitations (criterion 4)
 
 - Embedding models are trained to place similar-meaning sentences together; "Paris is in France" and "Paris is in Spain" are near-identical in surface meaning, so the embedding may underrepresent truth. This probes the embedding model's output, not a generative LLM's internal layers.
-- Only the final output vector is available; no layer-by-layer analysis.
+- Only the final API embedding is available; there is no layer-by-layer access, so we cannot say where in the model the truth signal appears.
 - Separability is not the same as the model "knowing" the truth; classifiers may pick up correlates (specific city-country pairs, word frequency).
 - One embedding model; simple, unambiguous, templated statements only, so results may not extend to real-world claims.
 - Small test set limits precision (see CIs).
 - k-means is unsupervised, so its scores are not directly comparable to supervised accuracy.
+- The test set was scored about 30 times (main results, transfer, learning curve, hard negatives), always with hyperparameters fixed beforehand by training-set CV and with no model or setting selected from those test runs. Repeated looks at one test set are still a weakness.
+- The hard-negative check uses coarse UN regions, and 58 of the 63 same-region false statements are in Asia, so it says little about "nearby" errors elsewhere.
+- At small training sizes (learning curve), many settings tie in inner CV, so the chosen hyperparameters there are partly arbitrary.
 
 ## 8. Presentation (criterion 5): 15 min + 5 min Q&A, group of 3
 
