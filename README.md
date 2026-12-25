@@ -54,7 +54,3 @@ python src/evaluate.py        # test metrics, transfer, figures
 ```
 
 Re-running these from the cached embeddings reproduces the headline numbers (checked December 2026 with the pinned versions in `requirements.txt`). Runtimes differ, and a few random forest figures move by less than 0.1 percentage point between runs. Re-creating the embeddings (`src/embed.py`) or the chat-model baseline (`src/chat_baseline.py`) needs a `NEBIUS_API_KEY`.
-
-## How AI was used
-
-Claude Code (Claude Opus 5.5) wrote the analysis code and first drafts of the results write-up. It worked one step at a time from the project spec in `CLAUDE.md` and stopped after each step for review. I set the research question, data, methods and evaluation rules, wrote down the main expected outcomes before running anything, added two follow-up checks later, reviewed each step's output before the next one, and wrote and presented the conclusions. Every commit after the spec was uploaded carries a `Co-Authored-By: Claude` line.
