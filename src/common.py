@@ -10,6 +10,7 @@ from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 
 ROOT = Path(__file__).resolve().parents[1]
 EMB = ROOT / "data" / "embeddings"
+RAW = ROOT / "data" / "raw" / "geometry-of-truth" / "datasets"
 FIG = ROOT / "figures"
 RES = ROOT / "results"
 SEED = 0
@@ -42,7 +43,10 @@ def savefig(fig, name: str) -> None:
 def load(name: str) -> tuple[np.ndarray, pd.DataFrame]:
     """Embeddings (n x 4096) and metadata with region columns added."""
     X = np.load(EMB / f"{name}.npy")
-    meta = pd.read_csv(EMB / f"{name}_meta.csv")
+    raw = RAW / f"{name}.csv"
+    if not raw.exists():
+        raise SystemExit(f"{raw} not found. Run: python src/download_data.py")
+    meta = pd.read_csv(raw)[["statement", "label", "city", "country", "correct_country"]]
     reg = pd.read_csv(ROOT / "data" / "country_region.csv")
     meta = meta.merge(reg.rename(columns={"country": "correct_country"}),
                       on="correct_country", how="left", validate="many_to_one")
