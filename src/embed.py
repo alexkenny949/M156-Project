@@ -2,8 +2,8 @@
 
 Run from the project root:  .venv/bin/python -I src/embed.py
 Reads NEBIUS_API_KEY from the environment or from .env. Skips any dataset already cached.
-Writes data/embeddings/{name}.npy (n x 4096, float32), {name}_meta.csv, and
-results/embedding_check.json.
+Writes data/embeddings/{name}.npy (n x 4096, float32) and results/embedding_check.json.
+Row i of each .npy is row i of the pinned dataset CSV (see src/download_data.py).
 """
 import json
 import os
@@ -76,8 +76,6 @@ def main() -> None:
             print(f"{name}: embedding {len(df)} statements")
             X, tokens = embed_all(client, df["statement"].tolist())
             np.save(npy, X)
-            df[["statement", "label", "city", "country", "correct_country"]].to_csv(
-                OUT / f"{name}_meta.csv", index=False)
         norms = np.linalg.norm(X, axis=1)
         report[name] = {
             "shape": list(X.shape),
