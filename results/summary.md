@@ -12,7 +12,7 @@ Seed 0 everywhere. Data split: `data/split.csv` (598 training cities / 150 test 
 - **Secondary 2 (negation transfer):** Partial. Accuracy drops to 73-87% for LR and 93-94% for RF when moving between affirmative and negated statements, but ROC AUC stays at 0.99 or above. The truth *ranking* transfers; the decision *threshold* shifts.
 - **Secondary 3 (chat model):** A 120B chat model answering zero-shot gets 99.3% (cities) and 100% (neg_cities). It's about as accurate as the classifiers.
 
-## Matching against CLAUDE.md section 6 (decided before seeing results)
+## Matching against PROJECT_SPEC.md section 6 (decided before seeing results)
 
 | Outcome row | Match? | Evidence |
 |---|---|---|

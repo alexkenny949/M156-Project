@@ -1,6 +1,6 @@
 # Do LLM Embeddings Encode Truth?
 
-Course project for UCLA MATH 156, Fall 2026. It was assigned as a group project; I did the design, code and analysis.
+Course project for UCLA MATH 156, Fall 2026. It was assigned as a group project; I set the question, data, methods and evaluation rules, and directed the analysis.
 
 **Question.** If you turn a simple factual sentence such as "The city of Abidjan is in Côte d'Ivoire." into an embedding (a list of numbers from an AI embedding model), can a basic classifier tell true sentences from false ones?
 
@@ -20,7 +20,7 @@ Course project for UCLA MATH 156, Fall 2026. It was assigned as a group project;
 - Every city appears in one true and one false sentence, so all splits keep both sentences of a city on the same side (598 training cities, 150 test cities).
 - Logistic regression (L1 and L2) and random forest, each tuned with 5-fold city-grouped cross-validation on the training set only. Scaling and PCA are fit inside each fold.
 - 95% confidence intervals from 1,000 city-level bootstrap resamples; McNemar test for the paired comparison.
-- The expected outcomes and what each would mean were written down before the results were run (`CLAUDE.md`, section 6). Two follow-up checks (learning curve, hard negatives) were added after and are labeled that way.
+- The expected outcomes and what each would mean were written down before the results were run ([`PROJECT_SPEC.md`](PROJECT_SPEC.md), section 6). Two follow-up checks (learning curve, hard negatives) were added after and are labeled that way.
 
 ## Results
 

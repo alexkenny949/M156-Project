@@ -1,14 +1,8 @@
 # MATH 156 Project Spec: Do LLM Embeddings Encode Truth?
 
-## Instructions for Claude Code
+This is the plan the project was run from. Tool instructions and presentation logistics were removed on 2026-12-25; the research plan in sections 0 to 7 is unchanged apart from cross-references.
 
-- This file is the project spec. Follow it; do not change the research question, methods, or evaluation rules without asking.
-- Work one handoff step (section 10) at a time. Stop after each step, report results, and wait for review before continuing.
-- Never commit `.env` or the API key. Read the key from the `NEBIUS_API_KEY` environment variable.
-- Items marked VERIFY must be checked and reported, not assumed.
-- Fix random seeds. Save every number to the results table and every figure to `figures/`.
-
-Status: plan v3 (option 2: API embeddings, rubric-checked). Group of 3. Items marked VERIFY must be checked in Claude Code before relying on them.
+Status: plan v3 (option 2: API embeddings, rubric-checked). Items marked VERIFY had to be checked before relying on them.
 
 Suggested title: "Do LLM Embeddings Encode Truth? Classifying True and False Statements from Qwen3 Embeddings." The original title ("Probing an LLM's Hidden States for Truth") no longer fits, because the API returns only the embedding model's final output vector, not internal layers.
 
@@ -20,10 +14,8 @@ Suggested title: "Do LLM Embeddings Encode Truth? Classifying True and False Sta
 | 2. Understanding and justification of the methods | Section 4 (incl. how each works, why not others) |
 | 3. Model evaluation: data splitting, tuning and fair comparison | Section 5 (incl. leakage rules, tuning grids, bootstrap CIs) |
 | 4. Analysis of results, conclusions and limitations | Sections 6, 7 |
-| 5. Clarity, organisation and timing | Section 8 (slide outline, timing, Q&A prep) |
 | Guideline: compare 2-3 course methods | Section 4 |
-| Guideline: cite data source on slides | Sections 2, 3, 8 |
-| Guideline: every member speaks and answers questions | Section 8 |
+| Guideline: cite data source on slides | Sections 2, 3 |
 
 ## 1. Research question (criterion 1)
 
@@ -145,35 +137,7 @@ The two rows above were added after the main results were known. They are follow
 - The hard-negative check uses coarse UN regions, and 58 of the 63 same-region false statements are in Asia, so it says little about "nearby" errors elsewhere.
 - At small training sizes (learning curve), many settings tie in inner CV, so the chosen hyperparameters there are partly arbitrary.
 
-## 8. Presentation (criterion 5): 15 min + 5 min Q&A, group of 3
-
-Target 14 minutes to leave buffer. About 13-15 slides.
-
-| Speaker | Slides | Rubric | Time |
-|---|---|---|---|
-| 1 | Title; motivation; research question; data source + citation; EDA (balance, examples, length check); embedding pipeline + model citation; d > n point | 1 | 4.5 min |
-| 2 | LR, RF, PCA+k-means: how each works and why chosen; why not others; split, leakage rules, CV and tuning grids, fair comparison | 2, 3 | 4.5 min |
-| 3 | Results table with CIs; PCA scatter; transfer results; error analysis; conclusions; limitations; sources slide | 4 | 5 min |
-
-**Rehearsal:** at least two timed full run-throughs; cut slides if over 14 min.
-
-**Q&A prep (everyone must answer any of these):**
-- Why is regularization needed here? What does C control?
-- Why fit PCA inside the CV folds?
-- How was the test set kept separate from tuning?
-- Is the LR vs RF difference meaningful? (point to CI)
-- Why might an embedding model fail to encode truth?
-- What would change with a different model or with real-world claims?
-- Why does k-means not count as a head-to-head competitor?
-- Where does the data come from, and is templated data "real"?
-
-## 9. Work split and timeline (assumes worst case: presenting Mon 11/30)
-
-- Thu 11/26 - Fri 11/27: Member 1 runs Claude Code steps 1-4 (data check, EDA, embeddings). Members 2-3 build slide skeleton and write question, data and methods slides.
-- Sat 11/28: Member 1 runs steps 5-6 (methods, evaluation, figures). Member 2 runs optional chat-model baseline. Member 3 drafts limitations, error analysis slide, and Q&A answers.
-- Sun 11/29: fill in results slides together; at least two timed rehearsals; each member practices answering the Q&A list.
-
-## 10. Claude Code handoff order
+## 8. Order of work
 
 1. Environment: Python, openai, scikit-learn, numpy, pandas, matplotlib. Set `NEBIUS_API_KEY`.
 2. Clone dataset repo; load CSVs; report rows, columns, label balance, unique cities/countries, city repetition, length by label.
@@ -182,7 +146,3 @@ Target 14 minutes to leave buffer. About 13-15 slides.
 5. Methods per section 4 inside sklearn Pipelines; evaluation per section 5, including bootstrap CIs and paired LR vs RF comparison.
 6. Transfer test; error analysis list; results table and figures (confusion matrices, transfer bar chart).
 7. Optional: chat-model True/False baseline.
-
-## Open items
-
-- Presentation day: unknown.
