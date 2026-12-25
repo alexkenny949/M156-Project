@@ -57,5 +57,4 @@ Re-running these from the cached embeddings reproduces the headline numbers (che
 
 ## How AI was used
 
-<!-- DRAFT from the repo evidence; correct it before publishing. -->
-Claude Code (Claude Opus 5.5) wrote the analysis code and first drafts of the results write-up. It worked one step at a time from the project spec in `CLAUDE.md` and stopped after each step for review. I set the research question, data, methods and evaluation rules, wrote down the expected outcomes before running anything, reviewed each step's output before the next one, chose the follow-up checks, and wrote and presented the conclusions. Every commit after the spec was uploaded carries a `Co-Authored-By: Claude` line.
+Claude Code (Claude Opus 5.5) wrote the analysis code and first drafts of the results write-up. It worked one step at a time from the project spec in `CLAUDE.md` and stopped after each step for review. I set the research question, data, methods and evaluation rules, wrote down the main expected outcomes before running anything, added two follow-up checks later, reviewed each step's output before the next one, and wrote and presented the conclusions. Every commit after the spec was uploaded carries a `Co-Authored-By: Claude` line.
